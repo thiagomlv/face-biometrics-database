@@ -1,0 +1,20 @@
+services:
+  
+  # ==========================
+  #   Data Base
+  # ==========================
+  database:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: thiagomlv/faceid-database:latest
+    container_name: database
+    environment:
+      POSTGRES_DB: FaceID
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    tty: true
